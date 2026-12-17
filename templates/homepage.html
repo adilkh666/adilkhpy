@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>homepage</title>
+    <style>
+        :root {
+            --background: #f4f7fb;
+            --surface: #ffffff;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text: #172033;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, #dbeafe 0, transparent 32%),
+                var(--background);
+        }
+
+        .card {
+            width: min(720px, 100%);
+            padding: 44px;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 20px 60px rgba(30, 64, 175, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(32px, 6vw, 52px);
+            line-height: 1.08;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .list li {
+            padding: 18px;
+            border-radius: 14px;
+            color: var(--primary-dark);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            font-weight: 700;
+            text-align: center;
+            text-transform: capitalize;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px;
+                border-radius: 18px;
+            }
+
+            .list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>homepage</h1>
+        <p class="subtitle">bul apiwayi homepage.</p>
+        <ul class="list">
+            {% for at in datas %}
+            <li>{{ at }}</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>
